@@ -1,0 +1,244 @@
+@font-face{
+  font-family:"Kufi";
+  src:url("fonts/kufi-500.woff2") format("woff2");
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Kufi";
+  src:url("fonts/kufi-600.woff2") format("woff2");
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Naskh";
+  src:url("fonts/naskh-400.woff2") format("woff2");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+
+:root{
+  --paper:#f7f4ec;
+  --ink:#14140f;
+  --muted:#514f45;
+  --line:#cfc9b8;
+  --accent:#2b5b4d;
+}
+
+*{ box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust:100%; }
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Naskh","Noto Naskh Arabic",serif;
+  font-size:17px;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{
+  max-width:1120px;
+  margin:0 auto;
+  padding:30px 20px 60px;
+}
+
+/* header */
+.eyebrow{
+  margin:0;
+  font-family:"Kufi","Noto Kufi Arabic",sans-serif;
+  font-weight:500;
+  font-size:12px;
+  line-height:1.8;
+  color:var(--accent);
+}
+h1{
+  margin:14px 0 0;
+  font-family:"Kufi","Noto Kufi Arabic",sans-serif;
+  font-weight:600;
+  font-size:clamp(29px,7.4vw,44px);
+  line-height:1.4;
+  letter-spacing:0;
+}
+.lead{
+  margin:16px 0 0;
+  max-width:620px;
+  font-size:16.5px;
+  line-height:1.95;
+  color:#26261d;
+}
+
+.rule{
+  height:0;
+  border:0;
+  border-top:1px solid var(--line);
+  margin:26px 0 0;
+}
+
+.label{
+  margin:0 0 14px;
+  font-family:"Kufi","Noto Kufi Arabic",sans-serif;
+  font-weight:500;
+  font-size:12px;
+  color:var(--accent);
+}
+
+/* work */
+.works{ margin-top:24px; }
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  row-gap:26px;
+}
+
+figure{ margin:0; }
+
+video{
+  display:block;
+  width:100%;
+  height:auto;
+  background:#e6e2d6;
+}
+
+figcaption{
+  margin-top:10px;
+  font-size:13px;
+  line-height:1.75;
+  color:var(--muted);
+}
+
+.latin{ font-family:"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif; }
+
+/* price */
+.price{ margin-top:4px; }
+.price dl{ margin:0; }
+
+.prow{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:18px;
+  padding:13px 0;
+  border-top:1px solid var(--line);
+}
+.prow:last-child{ border-bottom:1px solid var(--line); }
+
+.prow dt{ font-size:17px; }
+.prow dd{
+  margin:0;
+  font-family:"Kufi","Noto Kufi Arabic",sans-serif;
+  font-weight:600;
+  font-size:21px;
+  line-height:1.5;
+}
+
+.pnote{
+  margin:14px 0 0;
+  font-size:13.5px;
+  line-height:1.85;
+  color:var(--muted);
+}
+
+/* how it works */
+.how{ margin-top:52px; }
+
+.steps{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.steps li{
+  display:grid;
+  grid-template-columns:22px 1fr;
+  column-gap:10px;
+  align-items:start;
+  padding:20px 0;
+  border-top:1px solid var(--line);
+}
+.steps li:last-child{ border-bottom:1px solid var(--line); }
+
+.num{
+  font-family:"Kufi","Noto Kufi Arabic",sans-serif;
+  font-weight:500;
+  font-size:12.5px;
+  line-height:1.9;
+  color:var(--accent);
+  padding-top:6px;
+}
+.steps p{
+  margin:0;
+  font-size:19px;
+  line-height:1.75;
+}
+
+/* closing */
+.closing{
+  margin-top:56px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+}
+.closing h2{
+  margin:0;
+  font-family:"Kufi","Noto Kufi Arabic",sans-serif;
+  font-weight:600;
+  font-size:clamp(24px,6vw,33px);
+  line-height:1.45;
+}
+.closing p{
+  margin:14px 0 0;
+  max-width:560px;
+  font-size:16.5px;
+  line-height:1.95;
+  color:#26261d;
+}
+.closing .sign{
+  margin-top:22px;
+  font-size:13.5px;
+  color:var(--muted);
+}
+
+/* desktop */
+@media (min-width:860px){
+  .wrap{ padding:56px 40px 96px; }
+
+  body{ font-size:18px; }
+
+  .eyebrow{ font-size:13px; }
+  h1{ margin-top:18px; }
+  .lead{ margin-top:20px; font-size:18.5px; max-width:660px; }
+  .rule{ margin-top:38px; }
+
+  .works{ margin-top:34px; }
+  .label{ font-size:13px; margin-bottom:16px; }
+
+  .grid{
+    grid-template-columns:1fr 1fr;
+    column-gap:34px;
+    row-gap:34px;
+    align-items:start;
+  }
+  .item-vert{ max-width:340px; }
+  .price{ align-self:center; }
+
+  figcaption{ font-size:13.5px; margin-top:12px; }
+
+  .prow{ padding:15px 0; }
+  .prow dt{ font-size:18px; }
+  .prow dd{ font-size:24px; }
+  .pnote{ font-size:14px; }
+
+  .how{ margin-top:72px; }
+  .steps li{ padding:24px 0; grid-template-columns:26px 1fr; column-gap:14px; }
+  .steps p{ font-size:23px; }
+  .num{ font-size:13px; }
+
+  .closing{ margin-top:88px; padding-top:30px; }
+  .closing p{ font-size:18px; }
+  .closing .sign{ margin-top:26px; font-size:14px; }
+}
