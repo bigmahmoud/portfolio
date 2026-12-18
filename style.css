@@ -23,9 +23,12 @@
 :root{
   --paper:#f7f4ec;
   --ink:#14140f;
+  --ink-soft:#26261d;
   --muted:#514f45;
   --line:#cfc9b8;
   --accent:#2b5b4d;
+  --accent-dark:#234a3e;
+  --media:#e6e2d6;
 }
 
 *{ box-sizing:border-box; }
@@ -70,8 +73,45 @@ h1{
   max-width:620px;
   font-size:16.5px;
   line-height:1.95;
-  color:#26261d;
+  color:var(--ink-soft);
 }
+
+/* contact */
+.cta-row{
+  margin:22px 0 0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px 18px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+  padding:0 26px;
+  background:var(--accent);
+  color:var(--paper);
+  font-family:"Kufi","Noto Kufi Arabic",sans-serif;
+  font-weight:600;
+  font-size:16px;
+  line-height:1;
+  text-decoration:none;
+}
+.btn:hover{ background:var(--accent-dark); }
+.btn:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+.cta-alt{
+  font-size:13.5px;
+  line-height:1.9;
+  color:var(--muted);
+}
+.cta-alt .tel{
+  color:var(--muted);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.cta-alt .tel:hover{ color:var(--ink); }
+.cta-alt .tel:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
 
 .rule{
   height:0;
@@ -85,39 +125,13 @@ h1{
   font-family:"Kufi","Noto Kufi Arabic",sans-serif;
   font-weight:500;
   font-size:12px;
+  line-height:1.9;
   color:var(--accent);
 }
 
-/* work */
-.works{ margin-top:24px; }
-
-.grid{
-  display:grid;
-  grid-template-columns:1fr;
-  row-gap:26px;
-}
-
-figure{ margin:0; }
-
-video{
-  display:block;
-  width:100%;
-  height:auto;
-  background:#e6e2d6;
-}
-
-figcaption{
-  margin-top:10px;
-  font-size:13px;
-  line-height:1.75;
-  color:var(--muted);
-}
-
-.latin{ font-family:"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif; }
-
 /* price */
-.price{ margin-top:4px; }
-.price dl{ margin:0; }
+.price-sec{ margin-top:34px; }
+.price-sec dl{ margin:0; max-width:640px; }
 
 .prow{
   display:flex;
@@ -140,9 +154,51 @@ figcaption{
 
 .pnote{
   margin:14px 0 0;
+  max-width:640px;
   font-size:13.5px;
   line-height:1.85;
   color:var(--muted);
+}
+.psave{
+  margin:10px 0 0;
+  max-width:640px;
+  font-family:"Kufi","Noto Kufi Arabic",sans-serif;
+  font-weight:500;
+  font-size:13.5px;
+  line-height:1.9;
+  color:var(--accent);
+}
+
+/* work */
+.works{ margin-top:52px; }
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  row-gap:26px;
+}
+
+figure{ margin:0; }
+
+video{
+  display:block;
+  width:100%;
+  height:auto;
+  background:var(--media);
+}
+
+figcaption{
+  margin-top:10px;
+  font-size:13px;
+  line-height:1.75;
+  color:var(--muted);
+}
+
+.latin{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+
+.item-vert{
+  max-width:min(100%,340px);
+  margin-inline:auto;
 }
 
 /* how it works */
@@ -195,7 +251,11 @@ figcaption{
   max-width:560px;
   font-size:16.5px;
   line-height:1.95;
-  color:#26261d;
+  color:var(--ink-soft);
+}
+.closing .cta-row{
+  margin-top:20px;
+  max-width:none;
 }
 .closing .sign{
   margin-top:22px;
@@ -212,26 +272,34 @@ figcaption{
   .eyebrow{ font-size:13px; }
   h1{ margin-top:18px; }
   .lead{ margin-top:20px; font-size:18.5px; max-width:660px; }
+  .cta-row{ margin-top:26px; gap:12px 20px; }
   .rule{ margin-top:38px; }
 
-  .works{ margin-top:34px; }
+  .price-sec{ margin-top:44px; }
   .label{ font-size:13px; margin-bottom:16px; }
-
-  .grid{
-    grid-template-columns:1fr 1fr;
-    column-gap:34px;
-    row-gap:34px;
-    align-items:start;
-  }
-  .item-vert{ max-width:340px; }
-  .price{ align-self:center; }
-
-  figcaption{ font-size:13.5px; margin-top:12px; }
-
   .prow{ padding:15px 0; }
   .prow dt{ font-size:18px; }
   .prow dd{ font-size:24px; }
   .pnote{ font-size:14px; }
+  .psave{ font-size:14px; }
+
+  .works{ margin-top:72px; }
+
+  .grid{
+    grid-template-columns:1fr 340px;
+    column-gap:34px;
+    row-gap:34px;
+    align-items:start;
+  }
+  .grid > .item:nth-child(1){ grid-column:1; grid-row:1; }
+  .grid > .item:nth-child(2){ grid-column:1; grid-row:2; }
+  .item-vert{
+    grid-column:2;
+    grid-row:1 / span 2;
+    align-self:start;
+  }
+
+  figcaption{ font-size:13.5px; margin-top:12px; }
 
   .how{ margin-top:72px; }
   .steps li{ padding:24px 0; grid-template-columns:26px 1fr; column-gap:14px; }
@@ -240,5 +308,6 @@ figcaption{
 
   .closing{ margin-top:88px; padding-top:30px; }
   .closing p{ font-size:18px; }
+  .closing .cta-row{ margin-top:24px; }
   .closing .sign{ margin-top:26px; font-size:14px; }
 }
